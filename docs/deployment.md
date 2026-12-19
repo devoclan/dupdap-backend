@@ -128,3 +128,11 @@ The quarterly drill in `src/backup/RECOVERY_DRILL.md` must now exercise WAL-base
 - [ ] Record measured RTO and the achieved RPO (time between target and last archived WAL).
 - [ ] Verify `pg_stat_archiver` shows no failures and that WAL segments exist in S3 for the full retention window.
 - [ ] Update the drill log with timings and any gaps found.
+
+## Build output hygiene (`deleteOutDir`)
+
+`nest-cli.json` sets `"deleteOutDir": true` so every `nest build` wipes `dist/` before compiling. Without this, compiled files from deleted or renamed sources linger in `dist/` and can be loaded at runtime, producing confusing production behavior (stale routes, handlers, or modules that no longer exist in source).
+
+- Keep `"deleteOutDir": true` in `nest-cli.json`; do not disable it for production builds.
+- CI verifies the build starts from a clean `dist/` directory so stale artifacts cannot be shipped.
+- If you build outside Nest CLI, delete `dist/` manually before compiling to preserve the same guarantee.

@@ -22,7 +22,18 @@ jobs:
       - run: pnpm run lint
       - name: Check EditorConfig
         run: npx --yes editorconfig-checker
+      - name: Seed stale artifact to verify clean dist
+        run: |
+          mkdir -p dist
+          echo "stale" > dist/__stale_artifact__.js
       - run: pnpm run build
+      - name: Verify dist is clean after build
+        run: |
+          if [ -f dist/__stale_artifact__.js ]; then
+            echo "::error::Stale artifact survived build; deleteOutDir is not clearing dist/"
+            exit 1
+          fi
+          echo "dist/ was cleaned before build"
 
   migration-rollback:
     runs-on: ubuntu-latest
