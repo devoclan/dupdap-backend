@@ -20,6 +20,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
+      - name: Check EditorConfig
+        run: npx --yes editorconfig-checker
       - run: pnpm run build
 
   migration-rollback:
