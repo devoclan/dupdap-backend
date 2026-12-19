@@ -19,6 +19,8 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Check dependency licenses
+        run: npx --yes license-checker --onlyAllow "$(node -p "require('./.licensecheckrc').onlyAllow")"
       - run: pnpm run lint
       - name: Check EditorConfig
         run: npx --yes editorconfig-checker
